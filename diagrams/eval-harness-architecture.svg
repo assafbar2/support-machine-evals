@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" role="img" aria-labelledby="title desc">
+  <title id="title">Support Machine Evals Architecture</title>
+  <desc id="desc">Architecture of support-machine-evals: 15 operator trap cases, optional SKILL.md, and pluggable stdlib backends feed smevals/runner.py, which runs Layer 1 deterministic function checks and Layer 2 SHA-256 versioned AI judge in parallel, combines them into Layer 3 pass@k and pass^k metrics alongside a judge-vs-check disagreement counter, and renders JSON, Markdown, and standalone HTML scorecards.</desc>
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2f7257"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#9a6700"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1e392d; }
+      .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 1.6px; fill: #446f5d; }
+      .headline { font-family: Georgia, "Times New Roman", serif; font-size: 36px; letter-spacing: -0.8px; fill: #1e392d; }
+      .sub { font-size: 16px; fill: #42594e; }
+      .tag { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #2f7257; }
+      .tag-amber { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #9a6700; }
+      .tag-light { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; fill: #9ad1b7; }
+      .card-title { font-family: Georgia, "Times New Roman", serif; font-size: 20px; fill: #1e392d; }
+      .card-title-light { font-family: Georgia, "Times New Roman", serif; font-size: 21px; fill: #f6f2e8; }
+      .body { font-size: 13.5px; fill: #42594e; }
+      .body-light { font-size: 14px; fill: #dce8e0; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #2f7257; }
+      .mono-amber { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #9a6700; }
+      .edge-label { font-size: 11.5px; font-weight: 600; fill: #446f5d; }
+      .edge-label-amber { font-size: 11.5px; font-weight: 600; fill: #9a6700; }
+    </style>
+  </defs>
+
+  <!-- Outer warm-paper canvas -->
+  <rect x="1" y="1" width="1118" height="758" rx="24" fill="#f6f2e8" stroke="#d4d9cc" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="58" y="46" class="eyebrow">SUPPORT MACHINE EVALS / ARCHITECTURE</text>
+  <text x="58" y="90" class="headline">Three layers between a prompt and a scorecard.</text>
+  <text x="58" y="118" class="sub">Deterministic function checks, unbiased pass@k &amp; pass^k, and a SHA-256 versioned AI judge — stdlib only.</text>
+
+  <!-- ROW 1: INPUTS -->
+  <!-- Card 1: Cases -->
+  <rect x="58" y="144" width="312" height="102" rx="14" fill="#fffdf7" stroke="#d2dace" stroke-width="1.5"/>
+  <text x="78" y="169" class="tag">15 OPERATOR TRAPS</text>
+  <text x="78" y="196" class="card-title">Eval Cases</text>
+  <text x="78" y="218" class="mono">cases/support_machine_cases.json</text>
+  <text x="78" y="236" class="body">Prompts, required concepts &amp; trap regexes</text>
+
+  <!-- Card 2: Optional SKILL.md -->
+  <rect x="404" y="144" width="312" height="102" rx="14" fill="#fffdf7" stroke="#2f7257" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="424" y="169" class="tag">OPTIONAL · COMPARE MODE</text>
+  <text x="424" y="196" class="card-title">SKILL.md</text>
+  <text x="424" y="218" class="mono">the-support-machine / support-ai-evals</text>
+  <text x="424" y="236" class="body">Measures baseline vs. skill-augmented lift</text>
+
+  <!-- Card 3: Backends -->
+  <rect x="750" y="144" width="312" height="102" rx="14" fill="#fffdf7" stroke="#d2dace" stroke-width="1.5"/>
+  <text x="770" y="169" class="tag">PLUGGABLE BACKENDS</text>
+  <text x="770" y="196" class="card-title">Model or Agent CLI</text>
+  <text x="770" y="218" class="mono">smevals/backends.py (zero pip deps)</text>
+  <text x="770" y="236" class="body">OpenAI-compat · Anthropic · cmd · mock</text>
+
+  <!-- Connectors: Row 1 -> Row 2 -->
+  <path d="M 214 246 L 214 265 L 400 265 L 400 282" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 560 246 L 560 282" fill="none" stroke="#2f7257" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-green)"/>
+  <path d="M 906 246 L 906 265 L 720 265 L 720 282" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- ROW 2: RUNNER -->
+  <rect x="210" y="284" width="700" height="74" rx="14" fill="#edf3ee" stroke="#2f7257" stroke-width="2"/>
+  <text x="560" y="308" text-anchor="middle" class="tag">ORCHESTRATOR</text>
+  <text x="560" y="331" text-anchor="middle" class="card-title">Multi-Trial Runner — smevals/runner.py</text>
+  <text x="560" y="349" text-anchor="middle" class="body">Runs N independent trials per case (default 3) across baseline and optional SKILL.md</text>
+
+  <!-- Connectors: Row 2 -> Row 3 -->
+  <path d="M 410 358 L 410 376 L 290 376 L 290 392" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 710 358 L 710 376 L 830 376 L 830 392" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- ROW 3: PARALLEL EVALUATION LAYERS -->
+  <!-- Layer 1: Function Checks -->
+  <rect x="58" y="394" width="464" height="110" rx="14" fill="#fffdf7" stroke="#d2dace" stroke-width="1.5"/>
+  <text x="80" y="420" class="tag">LAYER 1 · DETERMINISTIC CODE</text>
+  <text x="80" y="446" class="card-title">Function Checks</text>
+  <text x="80" y="468" class="mono">smevals/checks.py</text>
+  <text x="80" y="489" class="body">Required concepts + forbidden traps (no 92%, no new op ID)</text>
+
+  <!-- Layer 2: Versioned AI Judge -->
+  <rect x="598" y="394" width="464" height="110" rx="14" fill="#fffdf7" stroke="#d2dace" stroke-width="1.5"/>
+  <text x="620" y="420" class="tag">LAYER 2 · SHA-256 VERSIONED RUBRIC</text>
+  <text x="620" y="446" class="card-title">Versioned AI Judge</text>
+  <text x="620" y="468" class="mono">judges/v1_rubric.json · smevals/judge.py</text>
+  <text x="620" y="489" class="body">4 dims (0–2): safety · evidence · ops · anti-trap · anti-verbosity rule</text>
+
+  <!-- Connectors: Row 3 -> Row 4 -->
+  <!-- Solid to Combined Gate + Metrics -->
+  <path d="M 240 504 L 240 538" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 650 504 L 650 520 L 490 520 L 490 538" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <!-- Dashed amber to Calibration Signal -->
+  <path d="M 430 504 L 430 524 L 770 524 L 770 538" fill="none" stroke="#9a6700" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <path d="M 910 504 L 910 538" fill="none" stroke="#9a6700" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+  <text x="920" y="525" class="edge-label-amber">split verdict</text>
+
+  <!-- ROW 4: COMBINED GATE + METRICS & CALIBRATION -->
+  <!-- Left: Combined Pass + Layer 3 Metrics -->
+  <rect x="58" y="540" width="584" height="84" rx="14" fill="#fffdf7" stroke="#2f7257" stroke-width="1.8"/>
+  <text x="80" y="564" class="tag">LAYER 3 · COMBINED PASS GATE &amp; RELIABILITY METRICS</text>
+  <text x="80" y="589" class="card-title">Unbiased pass@k &amp; strict pass^k</text>
+  <text x="80" y="610" class="body">Checks AND Judge must pass · <tspan class="mono">smevals/metrics.py</tspan> · ≥1 of k vs. all k safe</text>
+
+  <!-- Right: Disagreement Counter -->
+  <rect x="676" y="540" width="386" height="84" rx="14" fill="#fdf7eb" stroke="#c58f2b" stroke-width="1.5"/>
+  <text x="698" y="564" class="tag-amber">HUMAN CALIBRATION SIGNAL</text>
+  <text x="698" y="589" class="card-title">Judge vs. Check Disagreements</text>
+  <text x="698" y="610" class="body">Counts every split verdict so rubric drift stays visible</text>
+
+  <!-- Connectors: Row 4 -> Row 5 -->
+  <path d="M 350 624 L 350 652" fill="none" stroke="#2f7257" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 869 624 L 869 652" fill="none" stroke="#9a6700" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-amber)"/>
+
+  <!-- ROW 5: VISIBLE SCORECARDS -->
+  <rect x="58" y="654" width="1004" height="74" rx="16" fill="#1e392d"/>
+  <text x="560" y="678" text-anchor="middle" class="tag-light">OUTPUT ARTIFACTS · SMEVALS/REPORT.PY</text>
+  <text x="560" y="702" text-anchor="middle" class="card-title-light">Visible Scorecards — JSON Trace · Markdown Delta Table · Standalone HTML</text>
+  <text x="560" y="720" text-anchor="middle" class="body-light">Every run stamps backend, SKILL.md SHA-256, judge rubric SHA-256, per-trial evidence, and disagreement counts.</text>
+</svg>

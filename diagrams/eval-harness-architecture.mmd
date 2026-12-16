@@ -1,0 +1,18 @@
+flowchart TD
+    SRC["the-support-machine/evals/evals.json - 15 operator traps"] --> CASES["cases/support_machine_cases.json - Prompts, concept checks, trap regexes"]
+    SKILL["Optional SKILL.md (the-support-machine / support-ai-evals)"] -. "compare: baseline vs +skill" .-> RUNNER
+
+    CASES --> RUNNER["smevals/runner.py - Runs N trials per case (default 3)"]
+    BACKENDS["Pluggable Backends (stdlib): OpenAI-compat, Anthropic, Shell cmd, Mock"] --> RUNNER
+
+    RUNNER --> CHECKS["Layer 1: Function Checks (smevals/checks.py) - Required concepts & forbidden traps"]
+    RUNNER --> JUDGE["Layer 2: Versioned AI Judge (judges/v1_rubric.json, SHA-256 stamped) - 4 dims 0-2"]
+
+    CHECKS --> GATE{"Combined Pass: Checks AND Judge"}
+    JUDGE --> GATE
+    CHECKS -. "flag disagreement" .-> DIS["Judge vs Check Disagreement Counter"]
+    JUDGE -. "flag disagreement" .-> DIS
+
+    GATE --> METRICS["Layer 3: Reliability Metrics (smevals/metrics.py) - Unbiased pass@k & strict pass^k"]
+    DIS --> REPORT
+    METRICS --> REPORT["Visible Scorecards (smevals/report.py) - JSON trace, Markdown table, Standalone HTML"]
