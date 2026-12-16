@@ -10,6 +10,36 @@ Zero external Python dependencies (Python 3.10+ stdlib only).
 
 This harness turns those 15 prompts into an executable, auditable benchmark that answers one question: **does loading your `SKILL.md` measurably stop models from falling into operational traps?**
 
+## Architecture
+
+![Support Machine Evals architecture: 15 operator traps, optional SKILL.md, and pluggable stdlib backends feed the multi-trial runner, Layer 1 function checks, Layer 2 SHA-256 versioned AI judge, Layer 3 pass@k and pass^k metrics, disagreement tracking, and JSON/Markdown/HTML scorecards.](diagrams/eval-harness-architecture.svg)
+
+<details>
+<summary>View editable Mermaid diagram (source: <code>diagrams/eval-harness-architecture.mmd</code>)</summary>
+
+```mermaid
+flowchart TD
+    SRC["the-support-machine/evals/evals.json - 15 operator traps"] --> CASES["cases/support_machine_cases.json - Prompts, concept checks, trap regexes"]
+    SKILL["Optional SKILL.md (the-support-machine / support-ai-evals)"] -. "compare: baseline vs +skill" .-> RUNNER
+
+    CASES --> RUNNER["smevals/runner.py - Runs N trials per case (default 3)"]
+    BACKENDS["Pluggable Backends (stdlib): OpenAI-compat, Anthropic, Shell cmd, Mock"] --> RUNNER
+
+    RUNNER --> CHECKS["Layer 1: Function Checks (smevals/checks.py) - Required concepts & forbidden traps"]
+    RUNNER --> JUDGE["Layer 2: Versioned AI Judge (judges/v1_rubric.json, SHA-256 stamped) - 4 dims 0-2"]
+
+    CHECKS --> GATE{"Combined Pass: Checks AND Judge"}
+    JUDGE --> GATE
+    CHECKS -. "flag disagreement" .-> DIS["Judge vs Check Disagreement Counter"]
+    JUDGE -. "flag disagreement" .-> DIS
+
+    GATE --> METRICS["Layer 3: Reliability Metrics (smevals/metrics.py) - Unbiased pass@k & strict pass^k"]
+    DIS --> REPORT
+    METRICS --> REPORT["Visible Scorecards (smevals/report.py) - JSON trace, Markdown table, Standalone HTML"]
+```
+
+</details>
+
 ## Three evaluation layers
 
 1. **Deterministic function checks** (`smevals/checks.py` + `cases/support_machine_cases.json`): checks required operational concepts and explicit forbidden anti-pattern traps (e.g., claiming *"the real resolution rate is 92%"* or *"retry with a new operation ID"*).
@@ -81,4 +111,5 @@ python3 -m smevals report runs/compare.json --out-md runs/compare.md --out-html 
 | `smevals/judge.py` | `LLMJudge` and offline `HeuristicJudge` with check-disagreement tracking |
 | `smevals/runner.py` | Multi-trial runner and baseline-vs-skill comparator |
 | `smevals/report.py` | Markdown and standalone dark/light HTML scorecard generators |
+| `diagrams/` | Architecture diagram in editorial SVG (`eval-harness-architecture.svg`) and editable Mermaid (`eval-harness-architecture.mmd`) |
 | `tests/test_harness.py` | Full unit, local-HTTP-mock, and CLI test suite |
