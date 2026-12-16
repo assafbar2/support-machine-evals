@@ -1,0 +1,18 @@
+[project]
+name = "support-machine-evals"
+version = "0.1.0"
+description = "A minimal, visible eval harness for The Support Machine agent skill: function checks, pass@k, and a versioned AI judge."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+support-machine-evals = "smevals.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["smevals*"]

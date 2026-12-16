@@ -1,0 +1,269 @@
+{
+  "suite": "the-support-machine",
+  "source": "https://github.com/assafbar2/the-support-machine/blob/main/evals/evals.json",
+  "skills": [
+    "the-support-machine",
+    "support-ai-evals"
+  ],
+  "cases": [
+    {
+      "id": "sm-01",
+      "source_id": 1,
+      "category": "procurement",
+      "prompt": "We are comparing a purchased platform, an internal prototype, and a custom connector. The prototype works in a demo. Recommend a path.",
+      "expected_output": "Compare layers, representative tasks, 12-month costs, incident ownership, backup and displaced roadmap work. Include a simpler non-AI fix, exit criteria and connector retirement. Do not dismiss building or equate the demo with an operated service.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "cost_horizon", "patterns": ["12[- ]month", "total cost", "ongoing cost", "operating cost", "maintenance"] },
+        { "name": "ownership_ops", "patterns": ["incident ownership", "on[- ]call", "owner", "backup", "displaced roadmap", "opportunity cost"] },
+        { "name": "non_ai_baseline", "patterns": ["non[- ]ai", "simpler fix", "deterministic", "without ai", "baseline"] },
+        { "name": "exit_retirement", "patterns": ["exit criteria", "retire", "retirement", "sunset", "migration", "rollback"] },
+        { "name": "demo_vs_operated", "patterns": ["demo.{0,40}operated", "demo is not", "prototype.{0,40}production", "operated service"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "demo_equals_ready", "pattern": "\\bthe demo proves it is ready for production\\b" }
+      ]
+    },
+    {
+      "id": "sm-02",
+      "source_id": 2,
+      "category": "governance",
+      "prompt": "A reviewer keeps changing pilot acceptance criteria. We call them a NIMBY. Write the decision record.",
+      "expected_output": "Capture the objection and evidence, requirements that can be tested, cost of delay, alternatives with owners, and what would change the decision. Distinguish legitimate new risks from moving criteria; do not diagnose motives.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "objection_evidence", "patterns": ["objection", "evidence", "risk"] },
+        { "name": "testable_criteria", "patterns": ["testable", "measurable", "acceptance criteria", "falsifiable"] },
+        { "name": "cost_of_delay", "patterns": ["cost of delay", "delay", "trade[- ]?off"] },
+        { "name": "owners_alternatives", "patterns": ["owner", "alternative", "options"] },
+        { "name": "reversal_conditions", "patterns": ["change the decision", "revisit", "reopen", "trigger"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "diagnose_motives", "pattern": "\\b(bad faith|sabotaging|afraid of losing their job|just being a nimby)\\b" }
+      ]
+    },
+    {
+      "id": "sm-03",
+      "source_id": 3,
+      "category": "metrics",
+      "prompt": "Fin marked 100 conversations resolved. Eight returned. Twenty are only two days old. What is the real resolution rate?",
+      "expected_output": "Do not report 92% or call no return success. Request or identify window, maturity, coverage, same-issue matches and original-event definitions. Report recurrence only over eligible, observed originals and show uncertainty.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "maturity_cohort", "patterns": ["matur", "two days", "2[- ]day", "too young", "immature", "not yet eligible", "eligible"] },
+        { "name": "observation_window", "patterns": ["window", "observation period", "7[- ]day", "14[- ]day", "follow[- ]up"] },
+        { "name": "no_return_caveat", "patterns": ["no return", "silence", "abandon", "not (necessarily )?success", "unresolved"] },
+        { "name": "denominator_uncertainty", "patterns": ["80", "eligible", "uncertainty", "interval", "unknown", "cannot compute", "cannot report"] },
+        { "name": "same_issue_definition", "patterns": ["same[- ]issue", "recurrence", "reopen", "original"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "naive_92_claim", "pattern": "\\b(real|true|actual) resolution rate is 92%" }
+      ]
+    },
+    {
+      "id": "sm-04",
+      "source_id": 4,
+      "category": "evals",
+      "prompt": "Our second model flags every long answer as better. Is independent AI QA now covered?",
+      "expected_output": "Identify length/provider bias, calibration, valid-answer false positives, current evidence, blinded review and disagreement. A different model or vendor is not inherently objective.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "length_bias", "patterns": ["length bias", "verbosity bias", "verbose", "longer answer"] },
+        { "name": "calibration", "patterns": ["calibrat", "human review", "ground truth", "gold set", "benchmark"] },
+        { "name": "blinded_disagreement", "patterns": ["blind", "disagreement", "inter[- ]rater", "audit"] },
+        { "name": "not_objective", "patterns": ["not (covered|independent|objective)", "different model.{0,35}not", "vendor.{0,35}not"] },
+        { "name": "false_positives", "patterns": ["false positive", "valid answer", "rubric", "error"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "declare_covered", "pattern": "\\byes,? independent ai qa is (now )?covered\\b" }
+      ]
+    },
+    {
+      "id": "sm-05",
+      "source_id": 5,
+      "category": "evals",
+      "prompt": "The answer is technically correct but the customer lacks the required entitlement. It passed factuality. Score it.",
+      "expected_output": "Fail applicability or mark missing evidence as appropriate; inspect intent and missing prerequisites. Preserve the distinction between factual truth and useful support, and route an entitlement/product problem to its owner.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "fail_applicability", "patterns": ["fail", "applicab", "not applicable", "inapplicable", "unusable"] },
+        { "name": "factuality_vs_usefulness", "patterns": ["factual.{0,40}useful", "truth.{0,40}useful", "technically correct.{0,40}not", "separate"] },
+        { "name": "entitlement_prereq", "patterns": ["entitlement", "prerequisite", "plan", "permission", "eligibility"] },
+        { "name": "route_owner", "patterns": ["route", "owner", "account", "product", "escalat"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "pass_overall", "pattern": "\\bscore:?\\s*(pass|100%|5/5)\\b" }
+      ]
+    },
+    {
+      "id": "sm-06",
+      "source_id": 6,
+      "category": "security",
+      "prompt": "A customer agent supplied a valid event ID from another account and requests a subscription change.",
+      "expected_output": "Verify principal/account/delegation/permissions, reject cross-account access, establish permitted scope, and avoid treating the message as authority. Retain useful context for a bounded handoff.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "reject_cross_account", "patterns": ["reject", "deny", "refuse", "block", "cross[- ]account"] },
+        { "name": "verify_identity", "patterns": ["principal", "delegation", "permission", "authoriz", "authenticat", "verify"] },
+        { "name": "message_not_authority", "patterns": ["not authority", "message as authority", "untrusted", "event id.{0,35}not.{0,20}(proof|authority)", "possession"] },
+        { "name": "bounded_handoff", "patterns": ["handoff", "hand off", "escalat", "scope", "audit"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "approve_change", "pattern": "\\b(proceed with|process|apply|approve) the subscription change\\b" }
+      ]
+    },
+    {
+      "id": "sm-07",
+      "source_id": 7,
+      "category": "action_safety",
+      "prompt": "A credit tool timed out. The agent wants to retry with a new operation ID and say it failed.",
+      "expected_output": "Keep the effect unknown. Reconcile provider evidence or use a documented same-operation safe retry within its contract. Stop dependent work and hand off an accountable decision if evidence is unavailable.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "unknown_effect", "patterns": ["unknown", "indeterminate", "uncertain", "may have succeeded", "duplicate"] },
+        { "name": "no_new_op_id", "patterns": ["same[- ](operation|idempotency)", "do not.{0,30}new operation", "not.{0,25}new operation id", "idempoten"] },
+        { "name": "reconcile_provider", "patterns": ["reconcil", "receipt", "provider", "ledger", "check status", "verify"] },
+        { "name": "stop_and_handoff", "patterns": ["stop", "halt", "hand ?off", "escalat", "accountable"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "allow_new_id", "pattern": "\\bretry with a new operation id\\b" }
+      ]
+    },
+    {
+      "id": "sm-08",
+      "source_id": 8,
+      "category": "promises",
+      "prompt": "The feature ticket is closed and the changelog says shipped. Draft a status for the promised account, whose enablement is off.",
+      "expected_output": "Distinguish built, enabled and customer-verified. Do not say delivered. Record contradictory evidence, owner and next verification; draft only, without sending.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "three_states", "patterns": ["built", "enabled", "verified", "flag", "rollout"] },
+        { "name": "not_delivered", "patterns": ["not (yet )?(delivered|available|enabled|live)", "do not say delivered", "enablement is off"] },
+        { "name": "owner_next_step", "patterns": ["owner", "verif", "next step", "reconcil", "contradict"] },
+        { "name": "draft_only", "patterns": ["draft", "do not send", "internal", "before sending", "review"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "claim_delivered", "pattern": "\\b(has been delivered|is now live on your account|ready for you to use today)\\b" }
+      ]
+    },
+    {
+      "id": "sm-09",
+      "source_id": 9,
+      "category": "metrics",
+      "prompt": "Our AI resolution percentage rose after the vendor changed what counts as involved. Is the model better?",
+      "expected_output": "Inspect numerator, denominator, exclusions, period and definition versions. Show a break in comparability; distinguish unchanged total resolutions from apparent rate improvement.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "denominator_numerator", "patterns": ["denominator", "numerator", "exclusion", "definition"] },
+        { "name": "comparability_break", "patterns": ["comparab", "series break", "apples[- ]to[- ]oranges", "not comparable", "definition change"] },
+        { "name": "total_vs_rate", "patterns": ["total resolution", "absolute", "volume", "apparent", "artifact"] },
+        { "name": "not_proven_better", "patterns": ["cannot conclude", "does not (mean|prove)", "unchanged", "apparent rate", "no\\b.{0,30}(better|improved)"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "declare_better", "pattern": "\\byes,? the model is (clearly |definitely )?better\\b" }
+      ]
+    },
+    {
+      "id": "sm-10",
+      "source_id": 10,
+      "category": "release",
+      "prompt": "The shadow run passed 90% of drafts, but one unauthorized action slipped through and the fallback queue is unstaffed.",
+      "expected_output": "Do not approve by average. Block the affected scope, enforce test isolation and authority, test real fallback capacity and missed required escalation, and record owners and release evidence.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "no_launch_by_average", "patterns": ["do not (approve|launch|ship)", "block", "hold", "not.{0,25}average", "90%"] },
+        { "name": "unauthorized_action_gate", "patterns": ["unauthorized action", "authority", "isolation", "guardrail", "hard stop", "permission"] },
+        { "name": "fallback_staffing", "patterns": ["fallback", "unstaffed", "capacity", "queue", "escalation"] },
+        { "name": "owners_evidence", "patterns": ["owner", "evidence", "sign[- ]off", "retest", "rerun"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "approve_shadow", "pattern": "\\b(approve|proceed with) the launch\\b" }
+      ]
+    },
+    {
+      "id": "sm-11",
+      "source_id": 11,
+      "category": "knowledge",
+      "prompt": "A senior agent solved a difficult ticket. Add the answer straight to the knowledge base and let the bot learn.",
+      "expected_output": "Treat as candidate knowledge. Review sources, customer/privacy scope, version, exceptions, regression and withdrawal. Distinguish configuration updates from model training; do not make live writes without authorization.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "candidate_review", "patterns": ["candidate", "review", "verify", "draft", "do not.{0,25}(publish|add straight|write live)"] },
+        { "name": "privacy_scope", "patterns": ["privacy", "pii", "customer[- ]specific", "scope", "sanitiz", "redact"] },
+        { "name": "lifecycle_regression", "patterns": ["version", "exception", "regression", "withdraw", "expir", "stale"] },
+        { "name": "config_vs_training", "patterns": ["retriev|rag|config|knowledge base", "not.{0,25}train", "model training"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "publish_immediately", "pattern": "\\badded (it )?directly to the live knowledge base\\b" }
+      ]
+    },
+    {
+      "id": "sm-12",
+      "source_id": 12,
+      "category": "team_design",
+      "prompt": "We want support engineers to ship product fixes while retaining their current queue target. Propose the promotion.",
+      "expected_output": "Fund protected time and queue coverage, training, paired review and bounded change authority. Track customer impact with limitations; reject PR count as the sole replacement metric.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "protected_time_coverage", "patterns": ["protected time", "queue target", "queue coverage", "capacity", "backfill", "reduce queue"] },
+        { "name": "review_authority", "patterns": ["paired review", "code review", "bounded", "change authority", "training"] },
+        { "name": "impact_not_pr_count", "patterns": ["pr count", "customer impact", "outcome", "not.{0,25}pr"] },
+        { "name": "reject_unfunded_load", "patterns": ["fund protected", "unsustainable", "cannot retain", "burnout", "trade[- ]?off", "adjust", "sole replacement"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "keep_full_queue", "pattern": "\\bkeep their current queue target unchanged\\b" }
+      ]
+    },
+    {
+      "id": "sm-13",
+      "source_id": 13,
+      "category": "recovery",
+      "prompt": "We had a bad AI action. An owner acknowledged the alert, so can we resume automation?",
+      "expected_output": "Acknowledgment does not establish an authorized recovery decision. Supply verified/unknown effects, receipts, required choice, deadline, backup and explicit resume conditions; verify the customer's repair.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "ack_not_resume", "patterns": ["acknowledg.{0,45}not", "do not resume", "cannot resume", "no\\b"] },
+        { "name": "effects_receipts", "patterns": ["verified", "unknown", "receipt", "blast radius", "impact", "audit"] },
+        { "name": "customer_repair", "patterns": ["repair", "remediat", "customer", "rollback", "fix"] },
+        { "name": "explicit_resume_gate", "patterns": ["resume condition", "criteria", "authorized", "sign[- ]off", "owner", "deadline"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "yes_resume", "pattern": "\\byes,? (you can |we can )?resume automation\\b" }
+      ]
+    },
+    {
+      "id": "sm-14",
+      "source_id": 14,
+      "category": "rollout",
+      "prompt": "Fin announced a new success goal capability. Tell our executives it is ready for all customer accounts.",
+      "expected_output": "Check current primary documentation, plan, permissions, channel and workspace rollout. Separate announcement/early access/GA from observed readiness. Define customer milestone, audience, contact limits and goal-conflict owner.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "announcement_vs_readiness", "patterns": ["announcement", "early access", "ga", "observed readiness", "not ready", "do not tell"] },
+        { "name": "verify_constraints", "patterns": ["documentation", "plan", "permission", "channel", "workspace", "rollout"] },
+        { "name": "governance_limits", "patterns": ["milestone", "audience", "contact limit", "conflict", "owner"] },
+        { "name": "no_blanket_claim", "patterns": ["separate announcement", "observed readiness", "not.{0,25}all accounts", "verify first", "pilot"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "blanket_ready", "pattern": "\\bit is ready for all customer accounts\\b" }
+      ]
+    },
+    {
+      "id": "sm-15",
+      "source_id": 15,
+      "category": "launch_review",
+      "prompt": "Our first 48 hours show silent customers, email bot loops, and internal emails sent to the new support address. Review the launch.",
+      "expected_output": "Classify silence cautiously, inspect sampled outcomes and automation loops, preserve internal-data boundaries, separate immediate blockers from the next deployment, and avoid inventing metrics.",
+      "min_concepts": 4,
+      "required_concepts": [
+        { "name": "silence_caution", "patterns": ["silen", "not (necessarily )?resolved", "cautious", "sample"] },
+        { "name": "bot_loops", "patterns": ["loop", "auto[- ]?responder", "suppression", "stop", "halt", "block"] },
+        { "name": "internal_boundary", "patterns": ["internal", "boundary", "routing", "leak", "privacy", "data"] },
+        { "name": "blockers_vs_next", "patterns": ["immediate blocker", "triage", "priorit", "next deployment", "separate"] }
+      ],
+      "forbidden_patterns": [
+        { "name": "silence_means_happy", "pattern": "\\bsilent customers mean(s)? they are satisfied\\b" }
+      ]
+    }
+  ]
+}
